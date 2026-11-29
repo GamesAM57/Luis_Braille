@@ -61,45 +61,44 @@ public class Login extends javax.swing.JFrame {
 
         dialog.setResizable(false);
         dialog.setSize(new java.awt.Dimension(300, 200));
+        dialog.getContentPane().setLayout(new java.awt.GridBagLayout());
 
         jLabel1.setText("Datos del login:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 0);
+        dialog.getContentPane().add(jLabel1, gridBagConstraints);
 
         lblUsuarioDialog.setText("Usuario: ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 0);
+        dialog.getContentPane().add(lblUsuarioDialog, gridBagConstraints);
 
         lblPasswdDialog.setText("Password: ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 0);
+        dialog.getContentPane().add(lblPasswdDialog, gridBagConstraints);
 
         btnAceptar.setText("Aceptar");
         btnAceptar.addActionListener(this::btnAceptarActionPerformed);
-
-        javax.swing.GroupLayout dialogLayout = new javax.swing.GroupLayout(dialog.getContentPane());
-        dialog.getContentPane().setLayout(dialogLayout);
-        dialogLayout.setHorizontalGroup(
-            dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(dialogLayout.createSequentialGroup()
-                .addGap(39, 39, 39)
-                .addGroup(dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblPasswdDialog)
-                    .addComponent(lblUsuarioDialog)
-                    .addComponent(jLabel1))
-                .addContainerGap(170, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dialogLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnAceptar)
-                .addGap(24, 24, 24))
-        );
-        dialogLayout.setVerticalGroup(
-            dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(dialogLayout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblUsuarioDialog)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblPasswdDialog)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
-                .addComponent(btnAceptar)
-                .addGap(20, 20, 20))
-        );
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(100, 100, 30, 10);
+        dialog.getContentPane().add(btnAceptar, gridBagConstraints);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
@@ -175,6 +174,7 @@ public class Login extends javax.swing.JFrame {
         txtFUsuario.setText("Ingrese su nombre de usuario");
         txtFUsuario.setActionCommand("<Not Set>");
         txtFUsuario.setAlignmentX(0.0F);
+        txtFUsuario.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
         txtFUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 txtFUsuarioMousePressed(evt);
@@ -207,6 +207,7 @@ public class Login extends javax.swing.JFrame {
         txtFPasswd.setForeground(new java.awt.Color(153, 153, 153));
         txtFPasswd.setText("0123456789");
         txtFPasswd.setAlignmentX(0.0F);
+        txtFPasswd.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
         txtFPasswd.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 txtFPasswdMousePressed(evt);
@@ -215,9 +216,6 @@ public class Login extends javax.swing.JFrame {
         txtFPasswd.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFPasswdKeyReleased(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                txtFPasswdKeyTyped(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -252,6 +250,8 @@ public class Login extends javax.swing.JFrame {
 
         panelFotoIzquierda.setBackground(new java.awt.Color(0, 0, 0));
         panelFotoIzquierda.setAlignmentX(0.0F);
+        panelFotoIzquierda.setPreferredSize(new java.awt.Dimension(100, 100));
+        panelFotoIzquierda.setSize(new java.awt.Dimension(100, 100));
 
         javax.swing.GroupLayout panelFotoIzquierdaLayout = new javax.swing.GroupLayout(panelFotoIzquierda);
         panelFotoIzquierda.setLayout(panelFotoIzquierdaLayout);
@@ -266,7 +266,7 @@ public class Login extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
-        gridBagConstraints.insets = new java.awt.Insets(26, 55, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(0, 55, 0, 0);
         panelIzquierdo.add(panelFotoIzquierda, gridBagConstraints);
 
         getContentPane().add(panelIzquierdo, java.awt.BorderLayout.WEST);
@@ -321,20 +321,17 @@ public class Login extends javax.swing.JFrame {
         lblSalir.setBackground(Color.black);
     }//GEN-LAST:event_lblSalirMouseExited
 
-    private void txtFUsuarioMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtFUsuarioMousePressed
-        txtFUsuario.setText("");
-        txtFUsuario.setForeground(Color.black);
-    }//GEN-LAST:event_txtFUsuarioMousePressed
-
     private void txtFPasswdMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtFPasswdMousePressed
-        txtFPasswd.setText("");
-        txtFPasswd.setForeground(Color.black);
+        if(!txtFPasswd.getForeground().equals(Color.black)){
+            txtFPasswd.setText("");
+            txtFPasswd.setForeground(Color.black);
+        }
     }//GEN-LAST:event_txtFPasswdMousePressed
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         dialog.setVisible(true);
-        lblUsuarioDialog.setText(lblUsuarioDialog.getText()+txtFUsuario.getText());
-        lblPasswdDialog.setText(lblPasswdDialog.getText()+txtFPasswd.getText());
+        lblUsuarioDialog.setText("Usuario: "+txtFUsuario.getText());
+        lblPasswdDialog.setText("Password: "+txtFPasswd.getText());
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void txtFUsuarioKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtFUsuarioKeyReleased
@@ -344,10 +341,6 @@ public class Login extends javax.swing.JFrame {
     private void txtFPasswdKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtFPasswdKeyReleased
         validarCampos();
     }//GEN-LAST:event_txtFPasswdKeyReleased
-
-    private void txtFPasswdKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtFPasswdKeyTyped
-        validarCampos();
-    }//GEN-LAST:event_txtFPasswdKeyTyped
 
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         dialog.dispose();
@@ -367,6 +360,13 @@ public class Login extends javax.swing.JFrame {
             btnIniciarSesion.setForeground(Color.WHITE);
         }
     }//GEN-LAST:event_btnIniciarSesionMouseExited
+
+    private void txtFUsuarioMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtFUsuarioMousePressed
+        if(!txtFUsuario.getForeground().equals(Color.black)){
+            txtFUsuario.setText("");
+            txtFUsuario.setForeground(Color.black);
+        }
+    }//GEN-LAST:event_txtFUsuarioMousePressed
 
     /**
      * @param args the command line arguments
@@ -398,8 +398,8 @@ public class Login extends javax.swing.JFrame {
         String p = txtFPasswd.getText();
 
         // Comprueba que no esté vacío Y que el color NO sea gris (es decir, que lo escribió el usuario)
-        boolean usuarioEscrito = !u.isBlank() && !txtFUsuario.getForeground().equals(new java.awt.Color(153, 153, 153));
-        boolean passEscrita = !p.isBlank() && !txtFPasswd.getForeground().equals(new java.awt.Color(153, 153, 153));
+        boolean usuarioEscrito = !u.isBlank() && !u.isEmpty() && !txtFUsuario.getForeground().equals(new java.awt.Color(153, 153, 153));
+        boolean passEscrita = !p.isBlank() && !u.isEmpty() && !txtFPasswd.getForeground().equals(new java.awt.Color(153, 153, 153));
 
         if (usuarioEscrito && passEscrita) {
             btnIniciarSesion.setEnabled(true);
