@@ -1,16 +1,16 @@
-# Graph Report - GasolineraP3-MySQL-JDBC  (2026-11-30)
+# Graph Report - GasolineraP3-MySQL-JDBC  (2026-12-01)
 
 ## Corpus Check
-- 35 files · ~21,271 words
+- 45 files · ~26,171 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 305 nodes · 553 edges · 14 communities (12 shown, 2 thin omitted)
-- Extraction: 78% EXTRACTED · 22% INFERRED · 0% AMBIGUOUS · INFERRED: 122 edges (avg confidence: 0.8)
+- 431 nodes · 845 edges · 16 communities (15 shown, 1 thin omitted)
+- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 216 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1f1c5d98`
+- Built from commit: `59d5e990`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,18 +29,20 @@
 - TestHC
 - FichaFacturacion
 - DaoException
+- PeriodoFuncion
+- Cliente
 
 ## God Nodes (most connected - your core abstractions)
 1. `Pagos` - 29 edges
-2. `Clientes` - 27 edges
-3. `Terminal` - 24 edges
-4. `Surtidor` - 23 edges
-5. `Estacion` - 22 edges
-6. `FichaFacturacion` - 22 edges
-7. `Fase 1 Diseño de datos y preparación del modelo Java` - 17 edges
-8. `GasolineraP3-MySQL-JDBC — Context Técnico (IA)` - 16 edges
-9. `GestionFicherosJSON` - 13 edges
-10. `AGENTS.md — GasolineraP3-MySQL-JDBC` - 12 edges
+2. `Empleado` - 28 edges
+3. `Clientes` - 27 edges
+4. `Terminal` - 24 edges
+5. `Surtidor` - 23 edges
+6. `TarjetaFidelizacion` - 23 edges
+7. `Estacion` - 22 edges
+8. `FichaFacturacion` - 22 edges
+9. `PeriodoFuncion` - 22 edges
+10. `Cliente` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GestionFicherosCSV` --implements--> `Almacenamiento`  [EXTRACTED]
@@ -57,19 +59,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 2 thin omitted)
+## Communities (16 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.15
 Nodes (5): Override, Surtidor, Connection, ResultSet, SurtidorDAO
 
 ### Community 1 - "Community 1"
-Cohesion: 0.10
-Nodes (7): Almacenamiento, Clientes, Override, GestionClientes, GestionPagos, MigraCSVToJSON, Terminal
+Cohesion: 0.06
+Nodes (13): Almacenamiento, Clientes, Override, GestionClientes, GestionFicherosCSV, Override, GestionFicherosJSON, Override (+5 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.12
-Nodes (4): GestionFicherosCSV, Override, Override, Pagos
+Cohesion: 0.15
+Nodes (5): Override, TarjetaFidelizacion, Connection, ResultSet, TarjetaFidelizacionDAO
+
+### Community 3 - "Community 3"
+Cohesion: 0.14
+Nodes (5): Empleado, Override, EmpleadoDAO, Connection, ResultSet
 
 ### Community 4 - "Community 4"
 Cohesion: 0.16
@@ -77,7 +83,7 @@ Nodes (5): Estacion, Override, EstacionDAO, Connection, ResultSet
 
 ### Community 5 - "Community 5"
 Cohesion: 0.08
-Nodes (23): Almacenamiento.java (Interface), Clases Principales (Dominio actual - CSV/JSON), Clientes.java / Pagos.java, Compilar y ejecutar (IntelliJ/NetBeans), Configuración Java JDBC, CSV y JSON, Descripción, Entorno y MySQL (para el profe) (+15 more)
+Nodes (24): Almacenamiento.java (Interface), Clases Principales (Dominio actual - CSV/JSON), Clientes.java / Pagos.java, Compilar y ejecutar (IntelliJ/NetBeans), Configuración Java JDBC, CSV y JSON, Descripción, Entorno y MySQL (para el profe) (+16 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.08
@@ -96,8 +102,8 @@ Cohesion: 0.15
 Nodes (12): 1. Cambio de Formato de Almacenamiento, 2. Nuevas Clases Añadidas, 3. Modificaciones en Clases Existentes, 4. Cambios en la Estructura del Proyecto, 5. Flujo de Aplicación Modificado, Cambios de GasolineraP1 a GasolineraP2, Compatibilidad hacia atrás, Detalles de Implementación (+4 more)
 
 ### Community 10 - "ConnectionManager"
-Cohesion: 0.18
-Nodes (5): Main, ConnectionManager, Connection, HealthCheck, TestDAOs
+Cohesion: 0.15
+Nodes (7): Main, ConnectionManager, Connection, HealthCheck, TestClienteTarjeta, TestDAOs, TestEmpleadoPeriodo
 
 ### Community 12 - "FichaFacturacion"
 Cohesion: 0.15
@@ -107,25 +113,33 @@ Nodes (5): FichaFacturacion, Override, FichaFacturacionDAO, Connection, ResultSe
 Cohesion: 0.17
 Nodes (4): DaoException, DuplicateKeyException, IntegrityException, NotFoundException
 
+### Community 14 - "PeriodoFuncion"
+Cohesion: 0.16
+Nodes (5): Override, PeriodoFuncion, Connection, ResultSet, PeriodoFuncionDAO
+
+### Community 15 - "Cliente"
+Cohesion: 0.17
+Nodes (5): Cliente, Override, ClienteDAO, Connection, ResultSet
+
 ## Knowledge Gaps
-- **77 isolated node(s):** `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué NO incluye (Fase 2 - pendiente)`, `Main.java`, `Terminal.java` (+72 more)
+- **78 isolated node(s):** `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué incluye la Fase 2 (inicio)`, `Qué NO incluye aún (Fase 2 - pendiente)`, `Main.java` (+73 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Pagos` connect `Community 2` to `Community 1`, `Community 3`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
-- **Why does `Terminal` connect `Community 1` to `Community 2`, `Community 3`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Why does `Clientes` connect `Community 1` to `Community 2`, `Community 3`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
-- **What connects `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué NO incluye (Fase 2 - pendiente)` to the rest of the system?**
-  _77 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué incluye la Fase 2 (inicio)` to the rest of the system?**
+  _78 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.09795918367346938 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05847803881511747 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14919354838709678 - nodes in this community are weakly interconnected._
+- **Should `Community 3` be split into smaller, more focused modules?**
+  _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
 - **Should `Community 5` be split into smaller, more focused modules?**
-  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+- **Should `Community 6` be split into smaller, more focused modules?**
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
+- **Should `Fase 1 Diseño de datos y preparación del modelo Java` be split into smaller, more focused modules?**
+  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._

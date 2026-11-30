@@ -30,7 +30,8 @@
 - **Si detectas desfase entre el grafo y el código real** (nuevas clases, métodos, imports que no están en `graph.json`): pide al usuario `graphify update .` antes de seguir.
 - Marca `[x]` checklists en `docs/context.md`
 - Commits **Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`)
-- **Antes de ejecutar cualquier comando git: pedir permiso**
+- **Antes de ejecutar cualquier comando git: pedir permiso** (incluye `git add`)
+- **Commits los hace el usuario** (supervisa mensaje y qué se sube). El agente **no ejecuta `git add` ni `git commit`**; solo propone qué archivos añadir y mensaje.
 
 ### Al salir (obligatorio)
 El agente **debe** verificar y ejecutar esto antes de considerar la sesión terminada:

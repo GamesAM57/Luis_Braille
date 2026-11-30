@@ -12,5 +12,7 @@
   "10": "ConnectionManager",
   "11": "TestHC",
   "12": "FichaFacturacion",
-  "13": "DaoException"
+  "13": "DaoException",
+  "14": "PeriodoFuncion",
+  "15": "Cliente"
 }

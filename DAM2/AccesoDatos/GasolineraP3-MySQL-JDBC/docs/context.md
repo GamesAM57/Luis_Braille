@@ -126,7 +126,7 @@ Demo breve en `Main` o test sin BD.
 
 - [x] EstacionDAO + FichaFacturacionDAO + SurtidorDAO (transacción 1:1)
 - [x] EmpleadoDAO + PeriodoFuncionDAO (no-solape, no-ciclos)
-- [ ] ClienteDAO + TarjetaFidelizacionDAO
+- [x] ClienteDAO + TarjetaFidelizacionDAO (asignar/liberar atómico, CHECK BD)
 - [ ] ProductoDAO + ProductoEnvasadoDAO + ProductoGranelDAO (polimorfismo)
 - [ ] ProveedorDAO + AcuerdoSuministroDAO
 - [ ] CampanaDAO + InscripcionDAO
@@ -149,6 +149,7 @@ Demo breve en `Main` o test sin BD.
 - Cambiar esquema, scripts, o decisiones de este fichero.
 - Añadir dependencias o renombrar clases/ficheros existentes.
 - Tocar clases ya existentes.
+- **Ejecutar `git add` o `git commit`** — el usuario supervisa qué se sube y mensaje; el agente solo propone.
 
 **Nunca**
 - Desactivar FKs para ocultar fallo.
@@ -156,17 +157,18 @@ Demo breve en `Main` o test sin BD.
 - Borrar/reescribir `datos/` o `datosJSON/`.
 - Inventar columnas/campos/nombres: si falta info, preguntar.
 - Reinterpretar en silencio datos antiguos de pagos.
+- Hacer `git add` o `git commit` sin confirmación del usuario.
 
 ---
 
 ## 10. Estado actual
 
-**Hecho (Fase 1 + Infra JDBC + 5 DAOs)**
+**Hecho (Fase 1 + Infra JDBC + 7 DAOs)**
 - Esquema (21 tablas), trigger `historial_precio`, datos ejemplo, comprobaciones
 - Dominio base (12 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `Almacenamiento`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`, `ConnectionManager`, `HealthCheck`)
-- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`
+- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`, `Cliente`, `TarjetaFidelizacion`
 - Excepciones DAO: `DaoException`, `DuplicateKeyException`, `NotFoundException`, `IntegrityException`
-- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1), `EmpleadoDAO`, `PeriodoFuncionDAO` (triggers no-solape, no-ciclos probados)
+- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1), `EmpleadoDAO`, `PeriodoFuncionDAO` (triggers no-solape, no-ciclos), `ClienteDAO`, `TarjetaFidelizacionDAO` (asignar/liberar atómico, CHECK BD probado)
 - Strategy pattern CSV/JSON funcionando (`Almacenamiento` interface)
 - Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple + tx), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
 - Docker MySQL 8.0 con `mysql_native_password` + auto-init SQL (`/docker-entrypoint-initdb.d/`)
@@ -174,8 +176,8 @@ Demo breve en `Main` o test sin BD.
 - `AGENTS.md` con reglas de trabajo
 
 **Pendiente Fase 2**
-- [x] 5/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO, EmpleadoDAO, PeriodoFuncionDAO
-- [ ] 4 DAOs restantes (ver checklist arriba)
+- [x] 7/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO, EmpleadoDAO, PeriodoFuncionDAO, ClienteDAO, TarjetaFidelizacionDAO
+- [ ] 2 DAOs restantes (ver checklist arriba)
 - [ ] Modelo dominio completo (+15 clases, polimorfismo Producto)
 - [ ] `GestionFicherosJDBC` implementando Strategy
 - [ ] Tests JUnit (dominio + DAO)

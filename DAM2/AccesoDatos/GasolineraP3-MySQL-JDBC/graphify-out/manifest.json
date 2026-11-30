@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "Readme.md": {
-    "mtime": 1796066692.3934853,
-    "ast_hash": "5ed7471320e86852e17adb1cfc748c5f",
+    "mtime": 1796075502.521,
+    "ast_hash": "9bdf1dc8369f8a4306dccb2163a48040",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "docs/AGENTS.md": {
-    "mtime": 1796072537.6100113,
-    "ast_hash": "07af4be8b73c2123ff2b73b37bd13728",
+    "mtime": 1796078659.0847037,
+    "ast_hash": "44665c268d8ea58c3632f290064bb48f",
     "semantic_hash": ""
   },
   "docs/Cambios.md": {
@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "docs/context.md": {
-    "mtime": 1796074480.2159486,
-    "ast_hash": "65c294354e4219059a133661911d4686",
+    "mtime": 1796081126.2482555,
+    "ast_hash": "124a671c4e35b62d6793c2142a2a5ecf",
     "semantic_hash": ""
   },
   "src/TestDAOs.java": {
@@ -177,6 +177,56 @@
   "src/persistencia/dao/SurtidorDAO.java": {
     "mtime": 1796073000.1390784,
     "ast_hash": "2d172af8d401dfa611ae0e6d75be666b",
+    "semantic_hash": ""
+  },
+  "src/TestEmpleadoPeriodo.java": {
+    "mtime": 1796077278.7509053,
+    "ast_hash": "876b703c2d1cc9d7508de92b64919160",
+    "semantic_hash": ""
+  },
+  "src/dominio/Empleado.java": {
+    "mtime": 1796076773.5213428,
+    "ast_hash": "023f7f3f48a0b3d0b26ac22ca0f18418",
+    "semantic_hash": ""
+  },
+  "src/dominio/PeriodoFuncion.java": {
+    "mtime": 1796076783.5908265,
+    "ast_hash": "d9103ce608f3d3b2a2db038f0bbd818d",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/EmpleadoDAO.java": {
+    "mtime": 1796076898.2181287,
+    "ast_hash": "c18b2cf0cfac3cc944f7428cebe18dc7",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/PeriodoFuncionDAO.java": {
+    "mtime": 1796076903.1476135,
+    "ast_hash": "7dce4f811f0cff7e46c1aadfc5866de1",
+    "semantic_hash": ""
+  },
+  "src/TestClienteTarjeta.java": {
+    "mtime": 1796081088.150967,
+    "ast_hash": "d4a301438a39651cc7074da9aef0c3c4",
+    "semantic_hash": ""
+  },
+  "src/dominio/Cliente.java": {
+    "mtime": 1796080932.119727,
+    "ast_hash": "0fb3cfc9f6e1d17ddcf320b03b315818",
+    "semantic_hash": ""
+  },
+  "src/dominio/TarjetaFidelizacion.java": {
+    "mtime": 1796080942.037538,
+    "ast_hash": "368107a0b8a224eacf7d856f19d538cc",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/ClienteDAO.java": {
+    "mtime": 1796080961.1709814,
+    "ast_hash": "29184521b53adc674ec879735d50f270",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/TarjetaFidelizacionDAO.java": {
+    "mtime": 1796081013.9156888,
+    "ast_hash": "4d2f5fef91b980527b2d38d9463c858d",
     "semantic_hash": ""
   }
 }
