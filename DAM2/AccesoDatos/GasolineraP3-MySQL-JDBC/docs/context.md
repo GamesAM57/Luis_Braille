@@ -124,7 +124,7 @@ Demo breve en `Main` o test sin BD.
 ## 8. Checklist DAOs (orden de dependencias)
 
 
-- [ ] EstacionDAO + FichaFacturacionDAO + SurtidorDAO (transacción 1:1)
+- [x] EstacionDAO + FichaFacturacionDAO + SurtidorDAO (transacción 1:1)
 - [ ] EmpleadoDAO + PeriodoFuncionDAO (no-solape, no-ciclos)
 - [ ] ClienteDAO + TarjetaFidelizacionDAO
 - [ ] ProductoDAO + ProductoEnvasadoDAO + ProductoGranelDAO (polimorfismo)
@@ -161,17 +161,21 @@ Demo breve en `Main` o test sin BD.
 
 ## 10. Estado actual
 
-**Hecho (Fase 1 + Infra JDBC)**
+**Hecho (Fase 1 + Infra JDBC + 3 DAOs)**
 - Esquema (21 tablas), trigger `historial_precio`, datos ejemplo, comprobaciones
 - Dominio base (12 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `Almacenamiento`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`, `ConnectionManager`, `HealthCheck`)
+- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`
+- Excepciones DAO: `DaoException`, `DuplicateKeyException`, `NotFoundException`, `IntegrityException`
+- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1 probada)
 - Strategy pattern CSV/JSON funcionando (`Almacenamiento` interface)
-- Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
-- Docker MySQL 8.0 con `mysql_native_password` funcionando
+- Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple + tx), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
+- Docker MySQL 8.0 con `mysql_native_password` + auto-init SQL (`/docker-entrypoint-initdb.d/`)
 - Graphify generado (91+ nodos)
 - `AGENTS.md` con reglas de trabajo
 
 **Pendiente Fase 2**
-- [ ] 9 DAOs (ver checklist arriba)
+- [x] 3/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO (transacción 1:1)
+- [ ] 6 DAOs restantes (ver checklist arriba)
 - [ ] Modelo dominio completo (+15 clases, polimorfismo Producto)
 - [ ] `GestionFicherosJDBC` implementando Strategy
 - [ ] Tests JUnit (dominio + DAO)
@@ -259,6 +263,12 @@ java -cp "out:lib/mysql-connector-j.jar" Main
 **Síntoma**: Warning o error de zona horaria.
 **Causa**: UTF-8 es codificación, no zona horaria.
 **Solución**: Usar `serverTimezone=UTC` o `serverTimezone=Europe/Madrid`.
+
+### 5. Test DAO: "Duplicate entry" por colisión con datos de ejemplo
+**Síntoma**: `Duplicate entry 'A' for key 'uq_ficha_serie'` al insertar en test.
+**Causa**: `sql/03_datos.sql` ya pobló tablas; test usaba valores hardcodeados que chocan con UNIQUE.
+**Solución**: Test usa valores únicos (`System.currentTimeMillis()`). En producción BD vacía → no pasa.
+**Nota**: Docker auto-ejecuta `sql/*.sql` en `/docker-entrypoint-initdb.d/` solo **primer arranque** (volume vacío). Reset: `docker compose down -v && docker compose up -d`.
 
 ---
 

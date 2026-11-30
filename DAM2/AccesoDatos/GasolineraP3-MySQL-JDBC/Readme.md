@@ -1,4 +1,4 @@
-# GasolineraP3-MySQL-JDBC - Sistema de Gestión de Gasolinera con MySQL (Fase 1)
+# GasolineraP3-MySQL-JDBC - Sistema de Gestión de Gasolinera con MySQL (Fase 1 + 2 inicio)
 
 ## Estructura del Proyecto
 
@@ -37,20 +37,37 @@ GasolineraP3-MySQL-JDBC/
     ├── Pagos.java                  # Modelo pago (compatibilidad CSV/JSON)
     ├── GestionClientes.java        # Lógica negocio clientes
     ├── GestionPagos.java           # Lógica negocio pagos
-    ├── Almacenamiento.java        # Interface almacenamiento
+    ├── Almacenamiento.java         # Interface almacenamiento (Strategy)
     ├── GestionFicherosCSV.java     # Implementación CSV
     ├── GestionFicherosJSON.java    # Implementación JSON
-    └── MigraCSVToJSON.java         # Utilidad migración CSV → JSON
+    ├── MigraCSVToJSON.java         # Utilidad migración CSV → JSON
+    ├── TestDAOs.java               # Test integración DAOs (no producción)
+    ├── TestHC.java                 # Test HealthCheck conexión
+    ├── dominio/                    # POJOs entidades BD
+    │   ├── Estacion.java
+    │   ├── FichaFacturacion.java
+    │   └── Surtidor.java
+    └── persistencia/               # Capa JDBC
+        ├── ConnectionManager.java  # Singleton DriverManager + transacciones
+        ├── HealthCheck.java        # Ping automático al arrancar
+        ├── DaoException.java       # Excepciones capa persistencia
+        ├── DuplicateKeyException.java
+        ├── NotFoundException.java
+        ├── IntegrityException.java
+        └── dao/                    # DAOs (reciben Connection para tx)
+            ├── EstacionDAO.java
+            ├── FichaFacturacionDAO.java
+            └── SurtidorDAO.java
 ```
 
 ## Descripción
 
-**Fase 1 del caso práctico "Gasolinera + MySQL" (Acceso a Datos, 2º DAM).**
+**Fase 1 + inicio Fase 2 del caso práctico "Gasolinera + MySQL" (Acceso a Datos, 2º DAM).**
 
 Este proyecto implementa el **diseño relacional completo** y el **modelo Java de dominio** para un sistema de gestión de gasolinera con persistencia en MySQL, manteniendo la convivencia con las implementaciones previas en CSV (P1) y JSON (P2).
 
 ### Qué incluye la Fase 1
-- ✅ Esquema relacional completo (18 tablas): estaciones, fichas facturación, surtidores, personal (empleados, periodos, funciones, supervisión), clientes, tarjetas fidelización, productos (envasado/granel), proveedores, acuerdos, campañas, inscripciones, ventas, líneas, pagos, devoluciones, incidencias
+- ✅ Esquema relacional completo (21 tablas): estaciones, fichas facturación, surtidores, personal (empleados, periodos, funciones, supervisión), clientes, tarjetas fidelización, productos (envasado/granel), proveedores, acuerdos, campañas, inscripciones, ventas, líneas, pagos, devoluciones, incidencias
 - ✅ Trigger obligatorio: historial de precios de venta (`historial_precio`)
 - ✅ Datos de ejemplo coherentes (≥5 registros por tabla principal, ≥10 líneas de venta)
 - ✅ Scripts de comprobación con pruebas positivas y negativas
@@ -58,11 +75,20 @@ Este proyecto implementa el **diseño relacional completo** y el **modelo Java d
 - ✅ Interfaz `Almacenamiento` para abstraer almacenamiento (CSV/JSON/MySQL)
 - ✅ Convivencia CSV + JSON + futuro MySQL sin perder funcionalidad
 
-### Qué NO incluye (Fase 2 - pendiente)
-- ❌ Capa JDBC DAO (`GestionFicherosJDBC`, `DataSource`, conexión MySQL)
-- ❌ Driver MySQL Connector/J en classpath
-- ❌ Clases de dominio completas para todas las entidades nuevas (Estación, Surtidor, Empleado, Producto con herencia, etc.)
-- ❌ Validación polimórfica de cantidades/importe por modalidad de producto
+### Qué incluye la Fase 2 (inicio)
+- ✅ Infraestructura JDBC: `ConnectionManager` (DriverManager simple + transacciones), `HealthCheck` (auto al arrancar)
+- ✅ Excepciones tipadas: `DaoException`, `DuplicateKeyException`, `NotFoundException`, `IntegrityException`
+- ✅ 3 DAOs con transacción 1:1: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO`
+- ✅ Dominio BD: `Estacion`, `FichaFacturacion`, `Surtidor`
+- ✅ Docker MySQL 8.0 con auto-ejecución scripts SQL (`/docker-entrypoint-initdb.d/`)
+
+### Qué NO incluye aún (Fase 2 - pendiente)
+- ❌ 6 DAOs restantes: Empleado, Cliente, Producto, Proveedor, Campaña, Venta, Incidencia
+- ❌ `GestionFicherosJDBC` implementando Strategy
+- ❌ Modelo dominio completo (+15 clases, polimorfismo Producto)
+- ❌ Tests JUnit (dominio + DAO)
+- ❌ Docs entrega: `Justificacion_Java_MySQL.md`, `Reglas_Negocio.md`, `Operaciones_JDBC.md`, `AUDITORIA_IA.odt`
+- ❌ Tabla `pago` + CHECK `tipo_combustible` con textos reales
 
 ## Clases Principales (Dominio actual - CSV/JSON)
 
@@ -146,7 +172,9 @@ docker compose up -d
 # 3. Verificar estado
 docker compose ps   # debe aparecer "healthy"
 
-# 4. Ejecutar scripts SQL en orden obligatorio:
+# 4. Scripts SQL: se ejecutan AUTOMÁTICAMENTE al primer arranque (volume vacío)
+#    gracias a ./sql/ montado en /docker-entrypoint-initdb.d/
+#    Si NO es primer arranque (ya hay datos), ejecutar manualmente:
 mysql -u root -p < sql/01_esquema.sql
 mysql -u root -p < sql/02_triggers.sql
 mysql -u root -p < sql/03_datos.sql
@@ -156,6 +184,9 @@ mysql -u root -p < sql/03_datos.sql
 #    Copiar template y editar password real (no se sube al repo)
 cp db.properties.template db.properties
 # Editar db.properties y poner el password real (ej. usuario)
+
+# Reset total (borra datos y vuelve a ejecutar SQL):
+# docker compose down -v && docker compose up -d
 ```
 
 ### Configuración Java JDBC

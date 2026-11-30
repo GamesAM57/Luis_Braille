@@ -92,6 +92,7 @@ Tras **cualquier cambio grande** (nuevas clases, DAOs, migración BD, refactor) 
 
 - **Cortas**. Directas al grano.
 - **Un tema por respuesta**: una explicación, una pregunta, una propuesta. Nada de listas largas.
+- **Explicaciones de diseño: una decisión por mensaje**. Si hay duda en la primera, paramos ahí; el resto se pierde y hay que reexplicar.
 - Si hay error: pega error completo + sentencia → propón corrección mínima.
 - Indica siempre `archivo:línea` para cambios.
 - Si propones código: solo el fragmento relevante, no el archivo entero.

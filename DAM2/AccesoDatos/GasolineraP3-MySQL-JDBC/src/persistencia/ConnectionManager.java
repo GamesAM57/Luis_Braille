@@ -43,11 +43,37 @@ public class ConnectionManager {
     }
 
     /**
-     * Abre y devuelve una NUEVA conexión JDBC.
+     * Abre y devuelve una NUEVA conexión JDBC (autocommit=true).
      * Quien llama es responsable de cerrarla (try-with-resources).
      */
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
+    }
+
+    /**
+     * Abre una conexión con autocommit=false para transacción manual.
+     * Quien llama DEBE llamar commit() o rollback() y cerrar la conexión.
+     */
+    public Connection beginTx() throws SQLException {
+        Connection c = DriverManager.getConnection(url, user, password);
+        c.setAutoCommit(false);
+        return c;
+    }
+
+    /** Commit y cierra la conexión de transacción. */
+    public void commit(Connection c) throws SQLException {
+        if (c != null && !c.isClosed()) {
+            c.commit();
+            c.close();
+        }
+    }
+
+    /** Rollback y cierra la conexión de transacción. */
+    public void rollback(Connection c) throws SQLException {
+        if (c != null && !c.isClosed()) {
+            c.rollback();
+            c.close();
+        }
     }
 
     /**

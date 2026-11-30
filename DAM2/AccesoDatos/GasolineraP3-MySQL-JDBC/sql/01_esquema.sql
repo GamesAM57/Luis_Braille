@@ -16,7 +16,7 @@ USE gasolinera;
 -- ---------------------------------------------------------------------
 -- Estaciones, fichas de facturación y surtidores
 -- ---------------------------------------------------------------------
-CREATE TABLE estacion (
+CREATE TABLE IF NOT EXISTS estacion (
   id               INT AUTO_INCREMENT PRIMARY KEY,
   codigo           VARCHAR(20)  NOT NULL,
   nombre_comercial VARCHAR(100) NOT NULL,
@@ -28,7 +28,7 @@ CREATE TABLE estacion (
 
 -- Relación 1 a 1 con estacion: estacion_id NOT NULL + UNIQUE.
 -- Que toda estación tenga ficha se garantiza con la transacción del alta.
-CREATE TABLE ficha_facturacion (
+CREATE TABLE IF NOT EXISTS ficha_facturacion (
   id                   INT AUTO_INCREMENT PRIMARY KEY,
   estacion_id          INT          NOT NULL,
   codigo_configuracion VARCHAR(30)  NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE ficha_facturacion (
     REFERENCES estacion(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-CREATE TABLE surtidor (
+CREATE TABLE IF NOT EXISTS surtidor (
   id               INT AUTO_INCREMENT PRIMARY KEY,
   estacion_id      INT         NOT NULL,
   codigo_equipo    VARCHAR(30) NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE surtidor (
 -- supervisor_id: ON DELETE SET NULL. MySQL no permite un CHECK sobre una
 -- columna con esa acción, así que "nadie se supervisa a sí mismo" y la
 -- ausencia de ciclos se controlan en el trigger de 02_triggers.sql.
-CREATE TABLE empleado (
+CREATE TABLE IF NOT EXISTS empleado (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   estacion_id         INT          NOT NULL,
   supervisor_id       INT          NULL,
@@ -82,7 +82,7 @@ CREATE TABLE empleado (
 
 -- Un periodo = una etapa de un empleado en una función.
 -- No solapar periodos de la misma función: trigger en 02_triggers.sql.
-CREATE TABLE periodo_funcion (
+CREATE TABLE IF NOT EXISTS periodo_funcion (
   id           INT AUTO_INCREMENT PRIMARY KEY,
   empleado_id  INT         NOT NULL,
   funcion      VARCHAR(20) NOT NULL,
@@ -99,7 +99,7 @@ CREATE TABLE periodo_funcion (
 -- Tablas de detalle: la FK compuesta (periodo_id, funcion) y el CHECK
 -- impiden que un detalle cuelgue de un periodo de otra función.
 -- Que cada periodo tenga su detalle se garantiza con la transacción del alta.
-CREATE TABLE periodo_cajero (
+CREATE TABLE IF NOT EXISTS periodo_cajero (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   periodo_id          INT         NOT NULL,
   funcion             VARCHAR(20) NOT NULL DEFAULT 'CAJERO',
@@ -111,7 +111,7 @@ CREATE TABLE periodo_cajero (
     REFERENCES periodo_funcion(id, funcion) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
-CREATE TABLE periodo_expendedor (
+CREATE TABLE IF NOT EXISTS periodo_expendedor (
   id                     INT AUTO_INCREMENT PRIMARY KEY,
   periodo_id             INT         NOT NULL,
   funcion                VARCHAR(20) NOT NULL DEFAULT 'EXPENDEDOR',
@@ -123,7 +123,7 @@ CREATE TABLE periodo_expendedor (
     REFERENCES periodo_funcion(id, funcion) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
-CREATE TABLE periodo_responsable (
+CREATE TABLE IF NOT EXISTS periodo_responsable (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   periodo_id  INT         NOT NULL,
   funcion     VARCHAR(20) NOT NULL DEFAULT 'RESPONSABLE',
@@ -135,7 +135,7 @@ CREATE TABLE periodo_responsable (
     REFERENCES periodo_funcion(id, funcion) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
-CREATE TABLE periodo_jefe (
+CREATE TABLE IF NOT EXISTS periodo_jefe (
   id                 INT AUTO_INCREMENT PRIMARY KEY,
   periodo_id         INT         NOT NULL,
   funcion            VARCHAR(20) NOT NULL DEFAULT 'JEFE',
@@ -150,7 +150,7 @@ CREATE TABLE periodo_jefe (
 -- ---------------------------------------------------------------------
 -- Clientes y tarjetas de fidelización
 -- ---------------------------------------------------------------------
-CREATE TABLE cliente (
+CREATE TABLE IF NOT EXISTS cliente (
   id       INT AUTO_INCREMENT PRIMARY KEY,
   codigo   VARCHAR(20)  NOT NULL,
   nombre   VARCHAR(100) NOT NULL,
@@ -161,7 +161,7 @@ CREATE TABLE cliente (
 
 -- Tarjeta sin asignar: cliente_id y fecha_asignacion en NULL.
 -- UNIQUE(cliente_id) admite varios NULL en MySQL.
-CREATE TABLE tarjeta_fidelizacion (
+CREATE TABLE IF NOT EXISTS tarjeta_fidelizacion (
   id               INT AUTO_INCREMENT PRIMARY KEY,
   numero           VARCHAR(20) NOT NULL,
   fecha_emision    DATE        NOT NULL,
@@ -180,7 +180,7 @@ CREATE TABLE tarjeta_fidelizacion (
 -- Productos y proveedores
 -- ---------------------------------------------------------------------
 -- La modalidad no puede cambiar de por vida: trigger en 02_triggers.sql.
-CREATE TABLE producto (
+CREATE TABLE IF NOT EXISTS producto (
   id               INT AUTO_INCREMENT PRIMARY KEY,
   referencia       VARCHAR(30)   NOT NULL,
   descripcion      VARCHAR(200)  NOT NULL,
@@ -201,7 +201,7 @@ CREATE TABLE producto (
   )
 ) ENGINE=InnoDB;
 
-CREATE TABLE proveedor (
+CREATE TABLE IF NOT EXISTS proveedor (
   id                    INT AUTO_INCREMENT PRIMARY KEY,
   codigo                VARCHAR(20)  NOT NULL,
   identificacion_fiscal VARCHAR(20)  NOT NULL,
@@ -213,7 +213,7 @@ CREATE TABLE proveedor (
 
 -- Todo proveedor y todo producto con al menos un acuerdo:
 -- altas con transacción en Java + trigger BEFORE DELETE (02_triggers.sql).
-CREATE TABLE acuerdo_suministro (
+CREATE TABLE IF NOT EXISTS acuerdo_suministro (
   id                   INT AUTO_INCREMENT PRIMARY KEY,
   proveedor_id         INT           NOT NULL,
   producto_id          INT           NOT NULL,
@@ -232,7 +232,7 @@ CREATE TABLE acuerdo_suministro (
 -- ---------------------------------------------------------------------
 -- Campañas
 -- ---------------------------------------------------------------------
-CREATE TABLE campana (
+CREATE TABLE IF NOT EXISTS campana (
   id           INT AUTO_INCREMENT PRIMARY KEY,
   codigo       VARCHAR(20)  NOT NULL,
   nombre       VARCHAR(100) NOT NULL,
@@ -243,7 +243,7 @@ CREATE TABLE campana (
   CONSTRAINT chk_campana_fechas CHECK (fecha_fin >= fecha_inicio)
 ) ENGINE=InnoDB;
 
-CREATE TABLE inscripcion_campana (
+CREATE TABLE IF NOT EXISTS inscripcion_campana (
   id                INT AUTO_INCREMENT PRIMARY KEY,
   campana_id        INT  NOT NULL,
   cliente_id        INT  NOT NULL,
@@ -260,7 +260,7 @@ CREATE TABLE inscripcion_campana (
 -- ---------------------------------------------------------------------
 -- Venta con al menos una línea: transacción en Java.
 -- PENDIENTE -> PAGADA solo si lo pagado suma el total: trigger (cuando exista `pago`).
-CREATE TABLE venta (
+CREATE TABLE IF NOT EXISTS venta (
   id                INT AUTO_INCREMENT PRIMARY KEY,
   referencia_ticket VARCHAR(30) NOT NULL,
   estacion_id       INT         NOT NULL,
@@ -280,7 +280,7 @@ CREATE TABLE venta (
 
 -- precio_unitario: precio realmente aplicado, copiado del catálogo al vender.
 -- importe: calculado, fija un único criterio de redondeo (2 decimales).
-CREATE TABLE linea_venta (
+CREATE TABLE IF NOT EXISTS linea_venta (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   venta_id        INT           NOT NULL,
   producto_id     INT           NOT NULL,
@@ -301,7 +301,7 @@ CREATE TABLE linea_venta (
 -- Reglas que se resuelven en Java (fase 2): venta ya pagada, total devuelto
 -- <= comprado, unidades enteras / precisión de pesada, importe con el precio
 -- de la venta original y redondeo acumulado sin pasarse del total de la línea.
-CREATE TABLE devolucion (
+CREATE TABLE IF NOT EXISTS devolucion (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   linea_venta_id      INT           NOT NULL,
   cantidad            DECIMAL(10,3) NOT NULL,
@@ -321,7 +321,7 @@ CREATE TABLE devolucion (
 -- ---------------------------------------------------------------------
 -- Incidencias
 -- ---------------------------------------------------------------------
-CREATE TABLE incidencia (
+CREATE TABLE IF NOT EXISTS incidencia (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   referencia          VARCHAR(30)  NOT NULL,
   descripcion         VARCHAR(500) NOT NULL,
@@ -340,7 +340,7 @@ CREATE TABLE incidencia (
 -- ---------------------------------------------------------------------
 -- Historial de precios (lo rellena el trigger de 02_triggers.sql)
 -- ---------------------------------------------------------------------
-CREATE TABLE historial_precio (
+CREATE TABLE IF NOT EXISTS historial_precio (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   producto_id     INT           NOT NULL,
   precio_anterior DECIMAL(10,2) NOT NULL,
