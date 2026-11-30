@@ -125,7 +125,7 @@ Demo breve en `Main` o test sin BD.
 
 
 - [x] EstacionDAO + FichaFacturacionDAO + SurtidorDAO (transacción 1:1)
-- [ ] EmpleadoDAO + PeriodoFuncionDAO (no-solape, no-ciclos)
+- [x] EmpleadoDAO + PeriodoFuncionDAO (no-solape, no-ciclos)
 - [ ] ClienteDAO + TarjetaFidelizacionDAO
 - [ ] ProductoDAO + ProductoEnvasadoDAO + ProductoGranelDAO (polimorfismo)
 - [ ] ProveedorDAO + AcuerdoSuministroDAO
@@ -161,12 +161,12 @@ Demo breve en `Main` o test sin BD.
 
 ## 10. Estado actual
 
-**Hecho (Fase 1 + Infra JDBC + 3 DAOs)**
+**Hecho (Fase 1 + Infra JDBC + 5 DAOs)**
 - Esquema (21 tablas), trigger `historial_precio`, datos ejemplo, comprobaciones
 - Dominio base (12 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `Almacenamiento`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`, `ConnectionManager`, `HealthCheck`)
-- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`
+- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`
 - Excepciones DAO: `DaoException`, `DuplicateKeyException`, `NotFoundException`, `IntegrityException`
-- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1 probada)
+- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1), `EmpleadoDAO`, `PeriodoFuncionDAO` (triggers no-solape, no-ciclos probados)
 - Strategy pattern CSV/JSON funcionando (`Almacenamiento` interface)
 - Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple + tx), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
 - Docker MySQL 8.0 con `mysql_native_password` + auto-init SQL (`/docker-entrypoint-initdb.d/`)
@@ -174,8 +174,8 @@ Demo breve en `Main` o test sin BD.
 - `AGENTS.md` con reglas de trabajo
 
 **Pendiente Fase 2**
-- [x] 3/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO (transacción 1:1)
-- [ ] 6 DAOs restantes (ver checklist arriba)
+- [x] 5/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO, EmpleadoDAO, PeriodoFuncionDAO
+- [ ] 4 DAOs restantes (ver checklist arriba)
 - [ ] Modelo dominio completo (+15 clases, polimorfismo Producto)
 - [ ] `GestionFicherosJDBC` implementando Strategy
 - [ ] Tests JUnit (dominio + DAO)
