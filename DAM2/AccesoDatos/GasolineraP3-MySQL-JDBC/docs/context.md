@@ -230,9 +230,41 @@ Demo breve en `Main` o test sin BD.
 
 ---
 
-## 14. Cómo trabajar
+## 14. Errores ya sucedidos y soluciones (para futuro)
 
+### 1. "No suitable driver found" en IntelliJ (driver MySQL no en classpath runtime)
+**Síntoma**: `No suitable driver found for jdbc:mysql://...` al ejecutar Main/TestHC desde IntelliJ, pero funciona en terminal.
+**Causa**: IntelliJ no incluye `lib/mysql-connector-j.jar` en el `-classpath` de la Run Configuration aunque esté en Dependencies.
+**Solución (Opción A - funciona siempre)**:
+1. `Run > Edit Configurations...` → selecciona Main/TestHC
+2. En **Classpath** → `+` → `JARs or directories` → `lib/mysql-connector-j.jar`
+**Alternativa (Opción B - puede fallar)**: `Project Structure > Modules > Dependencies` → marcar `mysql-connector-j` como **Exported** + Rebuild.
+**Alternativa terminal (siempre funciona)**:
+```bash
+javac -d out -cp "lib/mysql-connector-j.jar" src/*.java
+java -cp "out:lib/mysql-connector-j.jar" Main
+```
+
+### 2. "Access denied for user 'gasolinera_app'@'localhost'" (puerto 3306 ocupado)
+**Síntoma**: Error 1045 al conectar desde host, pero `docker exec` funciona.
+**Causa**: MySQL local de Homebrew (`mysqld` en `127.0.0.1:3306`) intercepta conexiones; bind más específico que Docker (`*:3306`).
+**Solución**: `brew services stop mysql` (o `mysql@8.0` / `mysql@8.4`) para liberar puerto 3306.
+
+### 3. MySQL 8.4 + `--default-authentication-plugin=mysql_native_password` crashea contenedor
+**Síntoma**: Contenedor se reinicia en bucle, logs: `Could not open the mysql.plugin table`.
+**Causa**: Plugin `mysql_native_password` deprecado/eliminado en MySQL 8.4.
+**Solución**: Usar **MySQL 8.0** en `docker-compose.yml` (imagen `mysql:8.0`).
+
+### 4. `serverTimezone=UTF-8` inválido
+**Síntoma**: Warning o error de zona horaria.
+**Causa**: UTF-8 es codificación, no zona horaria.
+**Solución**: Usar `serverTimezone=UTC` o `serverTimezone=Europe/Madrid`.
+
+---
+
+## 15. Cómo trabajar
 - Una tarea cada vez; confirmar antes de continuar.
-- Si script falla: pegar error completo + sentencia → proponer corrección mínima.
+- Si script falla: pegar error completo + sentencia → proponer corr
+  ección mínima.
 - Respuestas cortas.
 - No tocar archivos `.java` ni `.sql` sin confirmar.

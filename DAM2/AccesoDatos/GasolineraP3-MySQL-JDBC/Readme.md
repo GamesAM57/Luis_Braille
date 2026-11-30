@@ -171,6 +171,29 @@ cp db.properties.template db.properties
 - **NetBeans**: `File > Open Project` → seleccionar carpeta (reconoce `nbproject/`) → `Run > Main`
 - **Compilación manual**: `javac -d out -cp "lib/mysql-connector-j.jar" src/*.java` → `java -cp "out:lib/mysql-connector-j.jar" Main`
 
+#### Si IntelliJ falla con "No suitable driver"
+
+El driver MySQL está en `lib/mysql-connector-j.jar` y referenciado en el proyecto, pero a veces IntelliJ no lo incluye en el classpath de ejecución. Soluciones:
+
+**Opción A: Añadir JAR manualmente en Run Configuration (funciona siempre)**
+1. `Run > Edit Configurations...` → selecciona **Main**
+2. En **Classpath** (abajo) → `+` → `JARs or directories`
+3. Selecciona `lib/mysql-connector-j.jar` → `Apply` → `Run`
+
+**Opción B: Marcar librería como Exported (puede no funcionar en algunos casos)**
+1. `File > Project Structure` (`Cmd+;`) → **Modules** → **Dependencies**
+2. Busca `mysql-connector-j` → marca el checkbox **Exported** (a la derecha)
+3. `Apply` → `OK`
+4. `Build > Rebuild Project`
+5. Run Main
+
+**Alternativa: Ejecutar desde terminal (siempre funciona)**
+```bash
+cd GasolineraP3-MySQL-JDBC
+javac -d out -cp "lib/mysql-connector-j.jar" src/*.java
+java -cp "out:lib/mysql-connector-j.jar" Main
+```
+
 ### CSV y JSON
 
 Al ejecutar `Main.java`:
