@@ -10,9 +10,9 @@
     "semantic_hash": "62361f36cd12a97ae5e696244cfa04a4"
   },
   "sql/01_esquema.sql": {
-    "mtime": 1795512786.224639,
-    "ast_hash": "0dc7dcf5919d6886091519a83ce1882e",
-    "semantic_hash": "0dc7dcf5919d6886091519a83ce1882e"
+    "mtime": 1796073797.3102112,
+    "ast_hash": "b485b19c3aa6433bd85d39cbb14c9e60",
+    "semantic_hash": ""
   },
   "sql/02_triggers.sql": {
     "mtime": 1795512786.2252703,
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "src/persistencia/ConnectionManager.java": {
-    "mtime": 1795983074.106908,
-    "ast_hash": "2598a9a92a2de112aa7b46a970b51d23",
+    "mtime": 1796072780.4316785,
+    "ast_hash": "6e2424e21a70c6706caaaa3953edd4f6",
     "semantic_hash": ""
   },
   "src/persistencia/HealthCheck.java": {
@@ -95,18 +95,18 @@
     "semantic_hash": ""
   },
   "Readme.md": {
-    "mtime": 1796056682.0883589,
-    "ast_hash": "0fbc2ec39febd66be9462cbf73f8fedb",
+    "mtime": 1796066692.3934853,
+    "ast_hash": "5ed7471320e86852e17adb1cfc748c5f",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1795990617.1824102,
-    "ast_hash": "572908d2c3318180ecc7e5f320f5c4f6",
+    "mtime": 1796074311.3595288,
+    "ast_hash": "0105275b99db755796fdb7961420fc0b",
     "semantic_hash": ""
   },
   "docs/AGENTS.md": {
-    "mtime": 1796055448.2344131,
-    "ast_hash": "813b7d9c468be00b4e49f9ff1275b02c",
+    "mtime": 1796072537.6100113,
+    "ast_hash": "07af4be8b73c2123ff2b73b37bd13728",
     "semantic_hash": ""
   },
   "docs/Cambios.md": {
@@ -120,8 +120,63 @@
     "semantic_hash": ""
   },
   "docs/context.md": {
-    "mtime": 1796056609.2842338,
-    "ast_hash": "c01505bffa0b797d22a78b53b3636dd9",
+    "mtime": 1796074480.2159486,
+    "ast_hash": "65c294354e4219059a133661911d4686",
+    "semantic_hash": ""
+  },
+  "src/TestDAOs.java": {
+    "mtime": 1796074405.465111,
+    "ast_hash": "fb8f6fed22c93aeb996a43194e340049",
+    "semantic_hash": ""
+  },
+  "src/dominio/Estacion.java": {
+    "mtime": 1796072856.5938425,
+    "ast_hash": "4fa2390ec46bb385cbc5e978b08121e3",
+    "semantic_hash": ""
+  },
+  "src/dominio/FichaFacturacion.java": {
+    "mtime": 1796072865.5858293,
+    "ast_hash": "2fa78313c58c2b97f8ab48f1c6311d90",
+    "semantic_hash": ""
+  },
+  "src/dominio/Surtidor.java": {
+    "mtime": 1796072977.2915723,
+    "ast_hash": "af509fd79348c0479ce081f8f4182598",
+    "semantic_hash": ""
+  },
+  "src/persistencia/DaoException.java": {
+    "mtime": 1796072785.4035397,
+    "ast_hash": "db6eda7917fef8dca4c687e129aa7917",
+    "semantic_hash": ""
+  },
+  "src/persistencia/DuplicateKeyException.java": {
+    "mtime": 1796072790.388496,
+    "ast_hash": "bda26fa6cf3e33f65a411d4cd01cf5cf",
+    "semantic_hash": ""
+  },
+  "src/persistencia/IntegrityException.java": {
+    "mtime": 1796072805.7107618,
+    "ast_hash": "531c5512246d74c63a685564a77996a1",
+    "semantic_hash": ""
+  },
+  "src/persistencia/NotFoundException.java": {
+    "mtime": 1796072800.451314,
+    "ast_hash": "252e8989f6980cd41e0f9beee29c0cdf",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/EstacionDAO.java": {
+    "mtime": 1796073041.0501475,
+    "ast_hash": "4d5d5490ee1fbadb5ec8ef464fdd0069",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/FichaFacturacionDAO.java": {
+    "mtime": 1796072960.7684655,
+    "ast_hash": "aaa1753a6c4339aa224031dde9c7b3ab",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/SurtidorDAO.java": {
+    "mtime": 1796073000.1390784,
+    "ast_hash": "2d172af8d401dfa611ae0e6d75be666b",
     "semantic_hash": ""
   }
 }

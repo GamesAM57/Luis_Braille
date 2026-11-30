@@ -10,5 +10,7 @@
   "8": "AGENTS.md — GasolineraP3-MySQL-JDBC",
   "9": "Resumen de Cambios",
   "10": "ConnectionManager",
-  "11": "TestHC"
+  "11": "TestHC",
+  "12": "FichaFacturacion",
+  "13": "DaoException"
 }

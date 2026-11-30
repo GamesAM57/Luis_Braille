@@ -5,16 +5,8 @@
 ```
 GasolineraP3-MySQL-JDBC/
 ├── .gitignore
-├── .idea/                          # Configuración IntelliJ IDEA
-│   ├── .gitignore
-│   ├── misc.xml                    # JDK 21
-│   ├── modules.xml
-│   └── vcs.xml
-├── nbproject/                      # Configuración NetBeans
-│   ├── build-impl.xml
-│   ├── genfiles.properties
-│   ├── project.properties
-│   └── project.xml
+├── .idea/                          
+├── nbproject/                      
 ├── Cambios.md                      # Registro de cambios
 ├── Readme.md                       # Este archivo
 ├── Gasolinera.iml
