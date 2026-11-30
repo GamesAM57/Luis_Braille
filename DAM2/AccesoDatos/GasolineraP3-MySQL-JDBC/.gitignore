@@ -30,3 +30,6 @@ bin/
 .DS_Store
 .env
 .env.*
+db.properties
+graphify-out/cache/
+out/

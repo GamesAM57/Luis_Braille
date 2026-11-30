@@ -15,7 +15,13 @@
 ---
 
 ## 2. Entorno y comandos
-- **MySQL**: 8.0.16+ (requerido para CHECK constraints). Docker o local.
+- **MySQL**: 8.0.16+ (requerido para CHECK constraints). Docker (recomendado) o local.
+- **Docker** (recomendado para entorno idéntico):
+  ```bash
+  cp env .env                    # 1. Copiar template y editar passwords
+  docker compose up -d           # 2. Levantar MySQL 8.0
+  docker compose ps              # 3. Verificar "healthy"
+  ```
 - **BD setup** (orden obligatorio, BD vacía):
   ```bash
   mysql -u root -p < sql/01_esquema.sql
@@ -23,9 +29,14 @@
   mysql -u root -p < sql/03_datos.sql
   ```
 - **Comprobaciones**: `sql/04_comprobaciones.sql` (ejecutar por secciones; contiene errores provocados a propósito).
-- **Conexión**: `jdbc:mysql://localhost:3306/gasolinera?useSSL=false&serverTimezone=UTF`. Credenciales en `db.properties` (template en repo, real en `.gitignore`), **nunca en código**.
+- **Configuración Java JDBC**:
+  ```bash
+  cp db.properties.template db.properties   # Copiar template
+  # Editar db.properties con password real (no se sube a git)
+  ```
+- **Conexión**: `jdbc:mysql://127.0.0.1:3306/gasolinera?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true`. Credenciales en `db.properties` (template en repo, real en `.gitignore`), **nunca en código**.
 - **Compilar/ejecutar**: "Run Main" en IntelliJ/NetBeans. Sin Gradle aún (pendiente migración).
-- **Driver MySQL Connector/J**: pendiente añadir a `lib/` y classpath.
+- **Driver MySQL Connector/J**: ✅ en `lib/mysql-connector-j.jar` (8.3.0), classpath configurado en `.iml`.
 
 ---
 
@@ -61,7 +72,7 @@
 |------|----------------|-------------------|
 | Entidades | `Clientes`, `Pagos` | +15: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`, `Funcion(enum)`, `Supervision`, `TarjetaFidelizacion`, `Producto(abstract)`, `ProductoEnvasado`, `ProductoGranel`, `Proveedor`, `AcuerdoSuministro`, `Campana`, `Inscripcion`, `Venta`, `LineaVenta`, `PagoJDBC`, `Devolucion`, `Incidencia`, `HistorialPrecio` |
 | Lógica | `GestionClientes`, `GestionPagos` | Mismos + nuevos servicios DAOs |
-| Persistencia | `GestionFicheros` + CSV/JSON | + `GestionFicherosJDBC` + 9 DAOs |
+| Persistencia | `Almacenamiento` + CSV/JSON | + `GestionFicherosJDBC` + 9 DAOs |
 
 ---
 
@@ -150,20 +161,21 @@ Demo breve en `Main` o test sin BD.
 
 ## 10. Estado actual
 
-**Hecho (Fase 1)**
+**Hecho (Fase 1 + Infra JDBC)**
 - Esquema (21 tablas), trigger `historial_precio`, datos ejemplo, comprobaciones
-- Dominio base (10 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `GestionFicheros`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`)
-- Strategy pattern CSV/JSON funcionando
-- Graphify generado (91 nodos)
-- Nota Brain actualizada
+- Dominio base (12 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `Almacenamiento`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`, `ConnectionManager`, `HealthCheck`)
+- Strategy pattern CSV/JSON funcionando (`Almacenamiento` interface)
+- Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
+- Docker MySQL 8.0 con `mysql_native_password` funcionando
+- Graphify generado (91+ nodos)
+- `AGENTS.md` con reglas de trabajo
 
 **Pendiente Fase 2**
-- [ ] MySQL Connector/J + `db.properties` template + DataSource (HikariCP o simple)
 - [ ] 9 DAOs (ver checklist arriba)
 - [ ] Modelo dominio completo (+15 clases, polimorfismo Producto)
 - [ ] `GestionFicherosJDBC` implementando Strategy
 - [ ] Tests JUnit (dominio + DAO)
-- [ ] Docs entrega: `AGENTS.md`, `Justificacion_Java_MySQL.md`, `Reglas_Negocio.md`, `Operaciones_JDBC.md`, `AUDITORIA_IA.odt` (3 intervenciones IA)
+- [ ] Docs entrega: `Justificacion_Java_MySQL.md`, `Reglas_Negocio.md`, `Operaciones_JDBC.md`, `AUDITORIA_IA.odt` (3 intervenciones IA)
 - [ ] Tabla `pago` + CHECK `tipo_combustible` con textos reales (ver `sql/04_comprobaciones.sql` sección E)
 
 ---

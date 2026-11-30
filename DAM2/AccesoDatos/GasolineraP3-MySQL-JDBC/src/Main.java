@@ -1,4 +1,5 @@
 import java.io.IOException;
+import persistencia.HealthCheck;
 
 public class Main {
     public static void main(String[] args) {
@@ -6,7 +7,18 @@ public class Main {
         try{
             MigraCSVToJSON.menuMigracion(terminal);
 
-            GestionFicheros fich = new GestionFicherosJSON(terminal);
+            // Health check automático al arrancar
+            boolean mysqlDisponible = HealthCheck.check();
+            Almacenamiento fich;
+            if (mysqlDisponible) {
+                terminal.mostrar("MySQL detectado - modo JDBC (pendiente implementación)");
+                // fich = new GestionPersistenciaJDBC(terminal); // Futuro
+                fich = new GestionFicherosJSON(terminal); // Temporal fallback
+            } else {
+                terminal.mostrar("MySQL no disponible - modo JSON");
+                fich = new GestionFicherosJSON(terminal);
+            }
+
             Clientes.siguienteIdCliente = GestionClientes.ultimoIdClientes(fich.getClientes());
             Pagos.siguienteIdPago = GestionPagos.ultimoIdPagos(fich.getPagos());
 

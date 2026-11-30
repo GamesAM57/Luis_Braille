@@ -37,7 +37,7 @@ GasolineraP3-MySQL-JDBC/
     ├── Pagos.java                  # Modelo pago (compatibilidad CSV/JSON)
     ├── GestionClientes.java        # Lógica negocio clientes
     ├── GestionPagos.java           # Lógica negocio pagos
-    ├── GestionFicheros.java        # Interface almacenamiento
+    ├── Almacenamiento.java        # Interface almacenamiento
     ├── GestionFicherosCSV.java     # Implementación CSV
     ├── GestionFicherosJSON.java    # Implementación JSON
     └── MigraCSVToJSON.java         # Utilidad migración CSV → JSON
@@ -55,7 +55,7 @@ Este proyecto implementa el **diseño relacional completo** y el **modelo Java d
 - ✅ Datos de ejemplo coherentes (≥5 registros por tabla principal, ≥10 líneas de venta)
 - ✅ Scripts de comprobación con pruebas positivas y negativas
 - ✅ Modelo Java de dominio (POJOs) sin dependencias de BD
-- ✅ Interfaz `GestionFicheros` para abstraer almacenamiento (CSV/JSON/MySQL)
+- ✅ Interfaz `Almacenamiento` para abstraer almacenamiento (CSV/JSON/MySQL)
 - ✅ Convivencia CSV + JSON + futuro MySQL sin perder funcionalidad
 
 ### Qué NO incluye (Fase 2 - pendiente)
@@ -76,9 +76,9 @@ Gestión de entrada/salida por consola (menús, lecturas, validaciones básicas)
 Modelos de datos para la funcionalidad CSV/JSON existente. **Nota**: `Pagos.java` mantiene la estructura legacy (id, idCliente, fechaRepostaje, importe, litros, combustible) distinta de la nueva tabla `pago` relacional (id, venta_id, importe, fecha_hora, medio_pago, estado_cobro).
 
 ### GestionClientes.java / GestionPagos.java
-Lógica de negocio que opera sobre la interfaz `GestionFicheros` (polimorfismo CSV/JSON/MySQL futuro).
+Lógica de negocio que opera sobre la interfaz `Almacenamiento` (polimorfismo CSV/JSON/MySQL futuro).
 
-### GestionFicheros.java (Interface)
+### Almacenamiento.java (Interface)
 Contrato para almacenamiento: `getClientes()`, `getPagos()`, `guardarCliente()`, `guardarPago()`, `guardarTodosClientes()`, `guardarTodosPagos()`.
 
 ### GestionFicherosCSV.java / GestionFicherosJSON.java
@@ -129,41 +129,49 @@ mysql -u root -p < sql/04_comprobaciones.sql
 
 - **Java 21** (JDK 21)
 - **MySQL 8.0.16+** (requerido para CHECK constraints funcionales)
-- **MySQL Connector/J** (driver JDBC) — *pendiente de añadir a `lib/` y classpath*
+- **MySQL Connector/J** (driver JDBC) — ✅ en `lib/mysql-connector-j.jar` (8.3.0)
 - IntelliJ IDEA o NetBeans (configuraciones incluidas)
 
-## Configuración conexión MySQL (pendiente implementación Fase 2)
+## Entorno y MySQL (para el profe)
 
-Se necesitará un `DataSource` o clase de conexión con:
-```properties
-url=jdbc:mysql://localhost:3306/gasolinera?useSSL=false&serverTimezone=UTF-8&allowPublicKeyRetrieval=true
-user=<usuario>
-password=<contraseña>
-```
-**No hardcodear credenciales**: usar variables de entorno, `.env` o properties fuera del repo.
+### Levantar MySQL con Docker (recomendado)
 
-## Compilar y ejecutar (estado actual: solo CSV/JSON)
-
-### IntelliJ IDEA
-1. `File > Open` → seleccionar carpeta `GasolineraP3-MySQL-JDBC`
-2. `File > Project Structure > Modules > Dependencies` → añadir MySQL Connector/J (cuando exista)
-3. Ejecutar `Main.java` — usa `GestionFicherosJSON` por defecto
-
-### NetBeans
-1. `File > Open Project` → seleccionar carpeta (reconoce `nbproject/`)
-2. `Properties > Libraries` → añadir MySQL Connector/J
-3. Run `Main.java`
-
-### Terminal (requiere compilar manualmente)
 ```bash
-# Compilar (añadir driver MySQL al classpath cuando exista)
-javac -d out src/*.java
+# 1. Copiar template de credenciales y editar passwords
+cp env .env
 
-# Ejecutar
-java -cp out Main
+# 2. Levantar MySQL 8.0 con docker compose
+docker compose up -d
+
+# 3. Verificar estado
+docker compose ps   # debe aparecer "healthy"
+
+# 4. Ejecutar scripts SQL en orden obligatorio:
+mysql -u root -p < sql/01_esquema.sql
+mysql -u root -p < sql/02_triggers.sql
+mysql -u root -p < sql/03_datos.sql
+# Password: root (del .env)
+
+# 5. Preparar configuración Java JDBC
+#    Copiar template y editar password real (no se sube al repo)
+cp db.properties.template db.properties
+# Editar db.properties y poner el password real (ej. usuario)
 ```
 
-## Verificar que CSV y JSON siguen funcionando
+### Configuración Java JDBC
+
+- **Driver**: `mysql-connector-j-8.3.0.jar` en `lib/`
+- **URL**: `jdbc:mysql://127.0.0.1:3306/gasolinera?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true`
+- **Credenciales**: en `db.properties` (username: `gasolinera_app`, password: `usuario`)
+- **No subir** `db.properties` real ni `.env` al repositorio (están en `.gitignore`)
+
+### Compilar y ejecutar (IntelliJ/NetBeans)
+
+- **IntelliJ**: `File > Open` → seleccionar carpeta `GasolineraP3-MySQL-JDBC` → `Run > Main`
+- **NetBeans**: `File > Open Project` → seleccionar carpeta (reconoce `nbproject/`) → `Run > Main`
+- **Compilación manual**: `javac -d out -cp "lib/mysql-connector-j.jar" src/*.java` → `java -cp "out:lib/mysql-connector-j.jar" Main`
+
+### CSV y JSON
 
 Al ejecutar `Main.java`:
 1. `MigraCSVToJSON.menuMigracion(terminal)` detecta `datos/clientes.csv` y `datos/pagos.csv`
@@ -173,10 +181,7 @@ Al ejecutar `Main.java`:
 
 ## Próximos pasos (Fase 2)
 
-1. Añadir MySQL Connector/J a `lib/` y configurar en IDEs
-2. Crear `DataSource` / clase conexión (HikariCP o `DriverManager` simple)
-3. Implementar `GestionFicherosJDBC` con DAOs para todas las entidades
-4. Completar modelo dominio: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`, `TarjetaFidelizacion`, `Producto` (jerarquía `ProductoEnvasado`/`ProductoGranel`), `Proveedor`, `AcuerdoSuministro`, `Campana`, `Inscripcion`, `Venta`, `LineaVenta`, `PagoJDBC`, `Devolucion`, `Incidencia`, `HistorialPrecio`
-5. Validación polimórfica `validarCantidad()` / `calcularImporte()` en `Producto`
-6. Tests JUnit para dominio y DAO
-7. Documentación entrega: `AGENTS.md`, `AUDITORIA_IA.odt`, justificación Java↔MySQL, reglas negocio, 3 operaciones JDBC
+1. Implementar `GestionFicherosJDBC` con DAOs para todas las entidades
+2. Completar modelo dominio: +15 clases (polimorfismo Producto)
+3. Tests JUnit para dominio y DAO
+4. Documentación entrega: `AGENTS.md`, `Justificacion_Java_MySQL.md`, `Reglas_Negocio.md`, `Operaciones_JDBC.md`, `AUDITORIA_IA.odt`

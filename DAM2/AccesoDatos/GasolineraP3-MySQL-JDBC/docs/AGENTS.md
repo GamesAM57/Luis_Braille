@@ -11,6 +11,11 @@
 - **Compilar tras cada cambio Java** (`Main.java` o `./gradlew run` si existe).
 - **No tocar** archivos `.java` ni `.sql` sin confirmar.
 - **Respuestas cortas**. Una tarea cada vez; confirmar antes de continuar.
+- **Cada cambio aprobado debe ser testeable**: compilar, ejecutar y verificar que funciona antes de continuar.
+- **No ensuciar `src/` con `.class`**: compilar con `-d out` (o carpeta configurada), nunca al lado de los `.java`. IntelliJ/NetBeans ya lo hacen; en terminal usar `javac -d out ...`.
+- **Un tema por respuesta**: una explicación, una pregunta, una propuesta. Nada de listas largas.
+- **No ensuciar `src/` con `.class`**: compilar con `-d out` (o carpeta configurada), nunca al lado de los `.java`. IntelliJ/NetBeans ya lo hacen; en terminal usar `javac -d out ...`.
+- **Si algo falla 2-3 veces: parar y consultar**. No insistir en la misma aproximación; lo miramos juntos.
 
 ---
 
@@ -77,7 +82,7 @@ Tras **cualquier cambio grande** (nuevas clases, DAOs, migración BD, refactor) 
 - Cambiar decisiones de `context.md` o `AGENTS.md`
 - Añadir dependencias (HikariCP, MySQL Connector/J, JUnit, etc.)
 - Renombrar clases/archivos existentes
-- Tocar `Pagos.java`, `Clientes.java`, `GestionFicheros.java`
+- Tocar `Pagos.java`, `Clientes.java`, `Almacenamiento`
 - Cambiar esquema BD o scripts SQL
 - Decidir: pool vs simple, herencia vs composición Producto, Pagos legacy vs nuevo
 
@@ -86,6 +91,7 @@ Tras **cualquier cambio grande** (nuevas clases, DAOs, migración BD, refactor) 
 ## 6. Formato de respuestas
 
 - **Cortas**. Directas al grano.
+- **Un tema por respuesta**: una explicación, una pregunta, una propuesta. Nada de listas largas.
 - Si hay error: pega error completo + sentencia → propón corrección mínima.
 - Indica siempre `archivo:línea` para cambios.
 - Si propones código: solo el fragmento relevante, no el archivo entero.
@@ -109,14 +115,14 @@ src/
 ├── dominio/          # POJOs (Clientes, Pagos, +15 pendientes Fase 2)
 ├── logica/           # Servicios (GestionClientes, GestionPagos, +nuevos)
 └── persistencia/     # Strategy + DAOs
-    ├── GestionFicheros.java          # Interface
+    ├── Almacenamiento.java          # Interface
     ├── GestionFicherosCSV.java       # Impl CSV
     ├── GestionFicherosJSON.java      # Impl JSON
     ├── GestionFicherosJDBC.java      # Impl JDBC (pendiente)
     └── dao/                          # 9 DAOs (pendientes)
 ```
 
-**Regla de oro**: Dominio **sin** SQL, conexiones, ni dependencias de BD. Persistencia aislada detrás de `GestionFicheros` (Strategy) y DAOs.
+**Regla de oro**: Dominio **sin** SQL, conexiones, ni dependencias de BD. Persistencia aislada detrás de `Almacenamiento` (Strategy) y DAOs.
 
 ---
 

@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.LinkedList;
 
-public class GestionFicherosCSV implements GestionFicheros {
+public class GestionFicherosCSV implements Almacenamiento {
     Path dirFicheros;
     Path fichClientes;
     Path fichPagos;

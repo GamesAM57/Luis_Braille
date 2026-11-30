@@ -1,6 +1,6 @@
 import java.util.LinkedList;
 
-public interface GestionFicheros {
+public interface Almacenamiento {
     LinkedList<Pagos> getPagos();
     LinkedList<Clientes>  getClientes();
     void setPagos(LinkedList<Pagos> listaPagos);

@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class GestionPagos {
-    public static void registrarPago(Terminal terminal, LinkedList<Clientes> listaClientes, GestionFicheros fich){
+    public static void registrarPago(Terminal terminal, LinkedList<Clientes> listaClientes, Almacenamiento fich){
         int idCliente;
 
         if (listaClientes.isEmpty())

@@ -1,0 +1,6 @@
+# Template de configuración JDBC - Copia a db.properties y rellena
+# NO subir db.properties real a git (está en .gitignore)
+
+jdbc.url=jdbc:mysql://localhost:3306/gasolinera?useSSL=false&serverTimezone=UTF-8&allowPublicKeyRetrieval=true
+jdbc.user=gasolinera_app
+jdbc.password=TU_PASSWORD_AQUI

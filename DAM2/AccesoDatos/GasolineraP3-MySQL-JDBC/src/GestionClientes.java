@@ -3,7 +3,7 @@ import java.util.*;
 public class GestionClientes {
 
 
-    public static void crearCliente(Terminal terminal, LinkedList<Clientes> listaClientes, GestionFicheros fich){
+    public static void crearCliente(Terminal terminal, LinkedList<Clientes> listaClientes, Almacenamiento fich){
 
 
         String nombre    = terminal.pedirStringObligatorio("Nombre: ");

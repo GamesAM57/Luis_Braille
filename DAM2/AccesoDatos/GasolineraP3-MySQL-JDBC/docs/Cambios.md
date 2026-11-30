@@ -9,7 +9,7 @@ Este documento describe los cambios realizados al evolucionar el sistema de gest
 - **P2**: Almacenamiento en formato JSON
 
 ### 2. Nuevas Clases Añadidas
-- `GestionFicherosJSON.java`: Implementación de la interfaz `GestionFicheros` para trabajar con archivos JSON
+- `GestionFicherosJSON.java`: Implementación de la interfaz `Almacenamiento` para trabajar con archivos JSON
 - `MigraCSVToJSON.java`: Utilidad para migrar datos existentes de CSV a JSON
 
 ### 3. Modificaciones en Clases Existentes

@@ -5,8 +5,8 @@ import java.nio.file.Path;
 public class MigraCSVToJSON {
 
     static Path dirJSON = Path.of("datosJSON");
-    static Path clientesJSON = Path.of("clientes.json");
-    static Path pagosJSON = Path.of("pagos.json");
+    static Path clientesJSON = dirJSON.resolve("clientes.json");
+    static Path pagosJSON = dirJSON.resolve("pagos.json");
 
     public static void menuMigracion(Terminal terminal) throws IOException {
         if(comprobacionFicheros(dirJSON, clientesJSON, pagosJSON)){
