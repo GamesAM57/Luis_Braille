@@ -1,16 +1,16 @@
 # Graph Report - GasolineraP3-MySQL-JDBC  (2026-12-01)
 
 ## Corpus Check
-- 45 files · ~26,171 words
+- 50 files · ~28,013 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 431 nodes · 845 edges · 16 communities (15 shown, 1 thin omitted)
-- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 216 edges (avg confidence: 0.8)
+- 479 nodes · 945 edges · 17 communities (16 shown, 1 thin omitted)
+- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 249 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59d5e990`
+- Built from commit: `43962925`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,18 +31,19 @@
 - DaoException
 - PeriodoFuncion
 - Cliente
+- Producto
 
 ## God Nodes (most connected - your core abstractions)
 1. `Pagos` - 29 edges
 2. `Empleado` - 28 edges
 3. `Clientes` - 27 edges
-4. `Terminal` - 24 edges
-5. `Surtidor` - 23 edges
-6. `TarjetaFidelizacion` - 23 edges
-7. `Estacion` - 22 edges
-8. `FichaFacturacion` - 22 edges
-9. `PeriodoFuncion` - 22 edges
-10. `Cliente` - 20 edges
+4. `Producto` - 27 edges
+5. `Terminal` - 24 edges
+6. `Surtidor` - 23 edges
+7. `TarjetaFidelizacion` - 23 edges
+8. `Estacion` - 22 edges
+9. `FichaFacturacion` - 22 edges
+10. `PeriodoFuncion` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GestionFicherosCSV` --implements--> `Almacenamiento`  [EXTRACTED]
@@ -59,7 +60,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 1 thin omitted)
+## Communities (17 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.15
@@ -102,8 +103,8 @@ Cohesion: 0.15
 Nodes (12): 1. Cambio de Formato de Almacenamiento, 2. Nuevas Clases Añadidas, 3. Modificaciones en Clases Existentes, 4. Cambios en la Estructura del Proyecto, 5. Flujo de Aplicación Modificado, Cambios de GasolineraP1 a GasolineraP2, Compatibilidad hacia atrás, Detalles de Implementación (+4 more)
 
 ### Community 10 - "ConnectionManager"
-Cohesion: 0.15
-Nodes (7): Main, ConnectionManager, Connection, HealthCheck, TestClienteTarjeta, TestDAOs, TestEmpleadoPeriodo
+Cohesion: 0.13
+Nodes (8): Main, ConnectionManager, Connection, HealthCheck, TestClienteTarjeta, TestDAOs, TestEmpleadoPeriodo, TestProductoPolimorfico
 
 ### Community 12 - "FichaFacturacion"
 Cohesion: 0.15
@@ -120,6 +121,10 @@ Nodes (5): Override, PeriodoFuncion, Connection, ResultSet, PeriodoFuncionDAO
 ### Community 15 - "Cliente"
 Cohesion: 0.17
 Nodes (5): Cliente, Override, ClienteDAO, Connection, ResultSet
+
+### Community 16 - "Producto"
+Cohesion: 0.09
+Nodes (9): Override, Producto, Override, ProductoEnvasado, Override, ProductoGranel, Connection, ResultSet (+1 more)
 
 ## Knowledge Gaps
 - **78 isolated node(s):** `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué incluye la Fase 2 (inicio)`, `Qué NO incluye aún (Fase 2 - pendiente)`, `Main.java` (+73 more)

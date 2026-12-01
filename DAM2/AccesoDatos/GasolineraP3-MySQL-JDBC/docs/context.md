@@ -127,7 +127,7 @@ Demo breve en `Main` o test sin BD.
 - [x] EstacionDAO + FichaFacturacionDAO + SurtidorDAO (transacción 1:1)
 - [x] EmpleadoDAO + PeriodoFuncionDAO (no-solape, no-ciclos)
 - [x] ClienteDAO + TarjetaFidelizacionDAO (asignar/liberar atómico, CHECK BD)
-- [ ] ProductoDAO + ProductoEnvasadoDAO + ProductoGranelDAO (polimorfismo)
+- [x] ProductoDAO (polimórfico: Envasado/Granel) — triggers inmutabilidad modalidad + historial precio probados
 - [ ] ProveedorDAO + AcuerdoSuministroDAO
 - [ ] CampanaDAO + InscripcionDAO
 - [ ] VentaDAO + LineaVentaDAO + PagoJDBCDAO + DevolucionDAO
@@ -163,12 +163,12 @@ Demo breve en `Main` o test sin BD.
 
 ## 10. Estado actual
 
-**Hecho (Fase 1 + Infra JDBC + 7 DAOs)**
+**Hecho (Fase 1 + Infra JDBC + 8 DAOs)**
 - Esquema (21 tablas), trigger `historial_precio`, datos ejemplo, comprobaciones
 - Dominio base (12 clases: `Clientes`, `Pagos`, `GestionClientes`, `GestionPagos`, `Almacenamiento`, `GestionFicherosCSV`, `GestionFicherosJSON`, `Main`, `Terminal`, `MigraCSVToJSON`, `ConnectionManager`, `HealthCheck`)
-- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`, `Cliente`, `TarjetaFidelizacion`
+- Dominio nuevo: `Estacion`, `FichaFacturacion`, `Surtidor`, `Empleado`, `PeriodoFuncion`, `Cliente`, `TarjetaFidelizacion`, `Producto` (abstracto), `ProductoEnvasado`, `ProductoGranel`
 - Excepciones DAO: `DaoException`, `DuplicateKeyException`, `NotFoundException`, `IntegrityException`
-- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (transacción 1:1), `EmpleadoDAO`, `PeriodoFuncionDAO` (triggers no-solape, no-ciclos), `ClienteDAO`, `TarjetaFidelizacionDAO` (asignar/liberar atómico, CHECK BD probado)
+- DAOs: `EstacionDAO`, `FichaFacturacionDAO`, `SurtidorDAO` (tx 1:1), `EmpleadoDAO`, `PeriodoFuncionDAO` (triggers no-solape, no-ciclos), `ClienteDAO`, `TarjetaFidelizacionDAO` (asignar/liberar atómico, CHECK BD), `ProductoDAO` (polimórfico Envasado/Granel, triggers inmutabilidad + historial precio)
 - Strategy pattern CSV/JSON funcionando (`Almacenamiento` interface)
 - Infraestructura JDBC lista: `ConnectionManager` (DriverManager simple + tx), `HealthCheck` (auto al arrancar), `db.properties`, MySQL Connector/J 8.3.0 en `lib/`
 - Docker MySQL 8.0 con `mysql_native_password` + auto-init SQL (`/docker-entrypoint-initdb.d/`)
@@ -176,9 +176,9 @@ Demo breve en `Main` o test sin BD.
 - `AGENTS.md` con reglas de trabajo
 
 **Pendiente Fase 2**
-- [x] 7/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO, EmpleadoDAO, PeriodoFuncionDAO, ClienteDAO, TarjetaFidelizacionDAO
-- [ ] 2 DAOs restantes (ver checklist arriba)
-- [ ] Modelo dominio completo (+15 clases, polimorfismo Producto)
+- [x] 8/9 DAOs: EstacionDAO, FichaFacturacionDAO, SurtidorDAO, EmpleadoDAO, PeriodoFuncionDAO, ClienteDAO, TarjetaFidelizacionDAO, ProductoDAO
+- [ ] 1 DAO restante (ver checklist arriba)
+- [ ] Modelo dominio completo (+15 clases)
 - [ ] `GestionFicherosJDBC` implementando Strategy
 - [ ] Tests JUnit (dominio + DAO)
 - [ ] Docs entrega: `Justificacion_Java_MySQL.md`, `Reglas_Negocio.md`, `Operaciones_JDBC.md`, `AUDITORIA_IA.odt` (3 intervenciones IA)
