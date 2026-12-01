@@ -1,16 +1,16 @@
 # Graph Report - GasolineraP3-MySQL-JDBC  (2026-12-01)
 
 ## Corpus Check
-- 50 files · ~28,013 words
+- 55 files · ~30,005 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 479 nodes · 945 edges · 17 communities (16 shown, 1 thin omitted)
-- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 249 edges (avg confidence: 0.8)
+- 540 nodes · 1092 edges · 19 communities (18 shown, 1 thin omitted)
+- Extraction: 73% EXTRACTED · 27% INFERRED · 0% AMBIGUOUS · INFERRED: 294 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `43962925`
+- Built from commit: `67fc8b98`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,18 +32,20 @@
 - PeriodoFuncion
 - Cliente
 - Producto
+- AcuerdoSuministro
+- Proveedor
 
 ## God Nodes (most connected - your core abstractions)
 1. `Pagos` - 29 edges
 2. `Empleado` - 28 edges
 3. `Clientes` - 27 edges
 4. `Producto` - 27 edges
-5. `Terminal` - 24 edges
-6. `Surtidor` - 23 edges
-7. `TarjetaFidelizacion` - 23 edges
-8. `Estacion` - 22 edges
-9. `FichaFacturacion` - 22 edges
-10. `PeriodoFuncion` - 22 edges
+5. `AcuerdoSuministro` - 26 edges
+6. `Terminal` - 24 edges
+7. `Surtidor` - 23 edges
+8. `TarjetaFidelizacion` - 23 edges
+9. `Estacion` - 22 edges
+10. `FichaFacturacion` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GestionFicherosCSV` --implements--> `Almacenamiento`  [EXTRACTED]
@@ -60,7 +62,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 1 thin omitted)
+## Communities (19 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.15
@@ -104,7 +106,7 @@ Nodes (12): 1. Cambio de Formato de Almacenamiento, 2. Nuevas Clases Añadidas, 
 
 ### Community 10 - "ConnectionManager"
 Cohesion: 0.13
-Nodes (8): Main, ConnectionManager, Connection, HealthCheck, TestClienteTarjeta, TestDAOs, TestEmpleadoPeriodo, TestProductoPolimorfico
+Nodes (9): Main, ConnectionManager, Connection, HealthCheck, TestClienteTarjeta, TestDAOs, TestEmpleadoPeriodo, TestProductoPolimorfico (+1 more)
 
 ### Community 12 - "FichaFacturacion"
 Cohesion: 0.15
@@ -125,6 +127,14 @@ Nodes (5): Cliente, Override, ClienteDAO, Connection, ResultSet
 ### Community 16 - "Producto"
 Cohesion: 0.09
 Nodes (9): Override, Producto, Override, ProductoEnvasado, Override, ProductoGranel, Connection, ResultSet (+1 more)
+
+### Community 17 - "AcuerdoSuministro"
+Cohesion: 0.16
+Nodes (5): AcuerdoSuministro, Override, AcuerdoSuministroDAO, Connection, ResultSet
+
+### Community 18 - "Proveedor"
+Cohesion: 0.16
+Nodes (5): Override, Proveedor, Connection, ResultSet, ProveedorDAO
 
 ## Knowledge Gaps
 - **78 isolated node(s):** `Estructura del Proyecto`, `Qué incluye la Fase 1`, `Qué incluye la Fase 2 (inicio)`, `Qué NO incluye aún (Fase 2 - pendiente)`, `Main.java` (+73 more)

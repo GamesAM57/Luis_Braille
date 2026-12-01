@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "docs/context.md": {
-    "mtime": 1796083705.1696508,
-    "ast_hash": "b13834fb4c5f7ab5eee92a0418e09f43",
+    "mtime": 1796086056.6380677,
+    "ast_hash": "e7175f2790c213d7c73ad42edef6dd61",
     "semantic_hash": ""
   },
   "src/TestDAOs.java": {
@@ -252,6 +252,31 @@
   "src/persistencia/dao/ProductoDAO.java": {
     "mtime": 1796083487.676775,
     "ast_hash": "5a9e09bb457639d2ad248dceff4b96a6",
+    "semantic_hash": ""
+  },
+  "src/TestProveedorAcuerdo.java": {
+    "mtime": 1796085924.3803017,
+    "ast_hash": "074c78d84f0df1ab4ac65dfdd483d760",
+    "semantic_hash": ""
+  },
+  "src/dominio/AcuerdoSuministro.java": {
+    "mtime": 1796085600.7898343,
+    "ast_hash": "0dc17b38f38267094d65c0af033081a0",
+    "semantic_hash": ""
+  },
+  "src/dominio/Proveedor.java": {
+    "mtime": 1796085591.6811757,
+    "ast_hash": "8729023bb1500c3813a7962b4e7ff949",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/AcuerdoSuministroDAO.java": {
+    "mtime": 1796085647.3779168,
+    "ast_hash": "84cefba02749958e419310e573806cb6",
+    "semantic_hash": ""
+  },
+  "src/persistencia/dao/ProveedorDAO.java": {
+    "mtime": 1796085621.1619947,
+    "ast_hash": "1509363669855598fdde04c1d57fda3b",
     "semantic_hash": ""
   }
 }

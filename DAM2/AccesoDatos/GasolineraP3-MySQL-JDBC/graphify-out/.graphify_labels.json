@@ -15,5 +15,7 @@
   "13": "DaoException",
   "14": "PeriodoFuncion",
   "15": "Cliente",
-  "16": "Producto"
+  "16": "Producto",
+  "17": "AcuerdoSuministro",
+  "18": "Proveedor"
 }
