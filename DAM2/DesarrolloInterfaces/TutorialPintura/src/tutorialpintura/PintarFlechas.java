@@ -6,30 +6,27 @@ package tutorialpintura;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import javax.swing.JPanel;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseMotionListener;
-import java.awt.event.MouseMotionAdapter;
 
 /**
  *
  * @author Alumno mañana
  */
-public class Lienzo extends javax.swing.JFrame {
+public class PintarFlechas extends javax.swing.JFrame {
     
     private int squareX = 50;
     private int squareY = 50;
     private int squareW = 20;
     private int squareH = 20;
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Lienzo.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PintarRaton.class.getName());
 
     /**
      * Creates new form Lienzo
      */
-    public Lienzo() {
+    public PintarFlechas() {
         initComponents();
         JPanel panel = new JPanel(){
             @Override
@@ -45,16 +42,25 @@ public class Lienzo extends javax.swing.JFrame {
 
         };
         
-        panel.addMouseListener(new MouseAdapter() {
+        panel.setFocusable(true);
+        panel.addKeyListener(new KeyAdapter() {
             @Override
-            public void mousePressed(MouseEvent e) {
-                moveSquare(e.getX(), e.getY(), panel);
-            }
-        });
-        
-        panel.addMouseMotionListener(new MouseAdapter() {
-            public void mouseDragged(MouseEvent e) {
-                moveSquare(e.getX(),e.getY(), panel);
+            public void keyPressed(KeyEvent e) {
+                int step = 10;
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT:
+                        moveSquare(squareX - step, squareY, panel);
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        moveSquare(squareX + step, squareY, panel);
+                        break;
+                    case KeyEvent.VK_UP:
+                        moveSquare(squareX, squareY - step, panel);
+                        break;
+                    case KeyEvent.VK_DOWN:
+                        moveSquare(squareX, squareY + step, panel);
+                        break;
+                }
             }
         });
         
@@ -63,6 +69,8 @@ public class Lienzo extends javax.swing.JFrame {
     
     private void moveSquare(int x, int y, JPanel panel) {
                 int OFFSET = 1;
+                x = Math.max(0, Math.min(x, panel.getWidth() - squareW));
+                y = Math.max(0, Math.min(y, panel.getHeight() - squareH));
                 if ((squareX!=x) || (squareY!=y)) {
                     panel.repaint(squareX,squareY,squareW+OFFSET,squareH+OFFSET);
                     squareX=x;
@@ -120,7 +128,7 @@ public class Lienzo extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Lienzo().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PintarFlechas().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
