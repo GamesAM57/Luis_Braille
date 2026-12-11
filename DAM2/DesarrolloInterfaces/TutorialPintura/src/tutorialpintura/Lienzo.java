@@ -7,6 +7,11 @@ package tutorialpintura;
 import java.awt.Color;
 import java.awt.Graphics;
 import javax.swing.JPanel;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseMotionAdapter;
 
 /**
  *
@@ -37,9 +42,33 @@ public class Lienzo extends javax.swing.JFrame {
                 g.setColor(Color.BLACK);
                 g.drawRect(squareX, squareY, squareW, squareH);
             }
+
         };
         
+        panel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                moveSquare(e.getX(), e.getY(), panel);
+            }
+        });
+        
+        panel.addMouseMotionListener(new MouseAdapter() {
+            public void mouseDragged(MouseEvent e) {
+                moveSquare(e.getX(),e.getY(), panel);
+            }
+        });
+        
         this.setContentPane(panel);
+    }
+    
+    private void moveSquare(int x, int y, JPanel panel) {
+                int OFFSET = 1;
+                if ((squareX!=x) || (squareY!=y)) {
+                    panel.repaint(squareX,squareY,squareW+OFFSET,squareH+OFFSET);
+                    squareX=x;
+                    squareY=y;
+                    panel.repaint(squareX,squareY,squareW+OFFSET,squareH+OFFSET);
+                } 
     }
 
     /**
